@@ -13,6 +13,15 @@ class PromptsService {
 
     }
 
+    async getRandomPrompt() {
+        const countOfPrompts = await dbContext.Prompts.countDocuments()
+        const randomNumber = Math.floor(Math.random() * countOfPrompts)
+        const prompt = await dbContext.Prompts.findOne().skip(randomNumber)
+        return prompt
+
+
+    }
+
 }
 
 export const promptsService = new PromptsService()

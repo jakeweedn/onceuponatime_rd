@@ -8,6 +8,7 @@ export class PromptsController extends BaseController {
         super('api/prompts')
         this.router
             .get('', this.getAllPrompts)
+            .get('/random', this.getRandomPrompt) //don't forget / in endpoint!!
 
 
 
@@ -28,6 +29,26 @@ export class PromptsController extends BaseController {
 
 
         }
+    }
+
+    async getRandomPrompt(request, response, next) {
+
+        try {
+            const randomPrompt = await promptsService.getRandomPrompt()
+            console.log('getting random prompt')
+
+            response.send(randomPrompt)
+
+
+
+        }
+
+        catch (error) {
+            next(error)
+
+
+        }
+
     }
 
 
