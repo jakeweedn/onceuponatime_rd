@@ -29,6 +29,16 @@ class StoriesService {
 
     }
 
+    async getAllStories() {
+        const stories = await dbContext.Stories.find()
+
+            .populate('author')
+
+        return stories
+
+
+
+    }
     async getSingleStory(storyId) {
 
 
@@ -42,6 +52,36 @@ class StoriesService {
 
     }
 
+    async updateStory(storyId) {
+
+        const storyToUpdate = await dbContext.Stories.findById(storyId)
+
+        if (!storyToUpdate) {
+
+            throw new Error("There is no story here. Bad id.")
+        }
+
+        storyToUpdate.published = true
+        await storyToUpdate.save()
+        return storyToUpdate
+
+
+    }
+
+    async deleteStory(storyId) {
+
+        const storyToDelete = await dbContext.Stories.findById(storyId)
+
+        if (!storyToDelete) {
+
+            throw new Error("There is no story there. Bad id")
+        }
+
+        await storyToDelete.deleteOne()
+        return (`${storyToDelete} was deleted`)
+
+
+    }
 
 
 }

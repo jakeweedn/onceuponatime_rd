@@ -10,10 +10,13 @@ export class StoriesController extends BaseController {
         super('api/stories')
         this.router
 
+            .get('', this.getAllStories)
             .get('/:storyId', this.getSingleStory)
 
             .use(Auth0Provider.getAuthorizedUserInfo) //middleware, before-don't need to be logged in, after, do 
             .post('', this.createStory)
+            .put('/:storyId', this.updateStory)
+            .delete('/:storyId', this.deleteStory)
 
 
     }
@@ -54,6 +57,24 @@ export class StoriesController extends BaseController {
     }
 
 
+    async getAllStories(request, response, next) {
+
+        try {
+            console.log('Getting all stories')
+            const stories = await storiesService.getAllStories()
+
+            response.send(stories)
+
+
+
+
+        }
+        catch (error) {
+            next(error)
+
+
+        }
+    }
 
     async getSingleStory(request, response, next) {
 
@@ -68,6 +89,45 @@ export class StoriesController extends BaseController {
 
 
         }
+        catch (error) {
+            next(error)
+
+
+        }
+    }
+
+    async updateStory(request, response, next) {
+
+        try {
+            const storyId = request.params.storyId
+            console.log('updating this story')
+
+            const storyToUpdate = await storiesService.updateStory(storyId)
+
+            response.send(storyToUpdate)
+
+
+
+        }
+        catch (error) {
+            next(error)
+
+
+        }
+    }
+
+    async deleteStory(request, response, next) {
+
+        try {
+            const storyId = request.params.storyId
+            console.log('Deleting this story')
+            const storyToDelete = await storiesService.deleteStory(storyId)
+
+            response.send(storyToDelete)
+
+
+        }
+
         catch (error) {
             next(error)
 
