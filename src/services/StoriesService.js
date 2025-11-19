@@ -83,6 +83,15 @@ class StoriesService {
 
     }
 
+    async getStoriesByPrompt(promptId) {
+
+        const storiesByPrompt = await dbContext.Stories.find({ promptId: promptId })
+
+        return storiesByPrompt
+
+
+    }
+
 
 }
 
